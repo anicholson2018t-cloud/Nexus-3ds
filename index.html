@@ -1,0 +1,303 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>NEXUS 3DS - Clock</title>
+
+<style>
+
+* {
+
+  box-sizing: border-box;
+
+}
+
+body {
+
+  margin: 0;
+
+  min-height: 100vh;
+
+  background: radial-gradient(circle at center, #15395a, #071323 75%);
+
+  color: white;
+
+  font-family: Arial, sans-serif;
+
+  display: flex;
+
+  flex-direction: column;
+
+  align-items: center;
+
+  justify-content: center;
+
+  overflow: hidden;
+
+}
+
+.brand {
+
+  color: #67baff;
+
+  font-size: 20px;
+
+  font-weight: bold;
+
+  letter-spacing: 5px;
+
+  margin-bottom: 25px;
+
+}
+
+.clock {
+
+  width: 270px;
+
+  height: 270px;
+
+  border-radius: 50%;
+
+  position: relative;
+
+  background: radial-gradient(circle, #173c5e, #091a2d);
+
+  border: 5px solid #399ce8;
+
+  box-shadow:
+
+    0 0 20px #168cff66,
+
+    inset 0 0 20px #000a;
+
+}
+
+.center {
+
+  position: absolute;
+
+  width: 13px;
+
+  height: 13px;
+
+  background: #70c4ff;
+
+  border-radius: 50%;
+
+  top: 50%;
+
+  left: 50%;
+
+  transform: translate(-50%,-50%);
+
+  z-index: 10;
+
+}
+
+.number {
+
+  position: absolute;
+
+  font-size: 20px;
+
+  font-weight: bold;
+
+  color: #d5edff;
+
+  transform: translate(-50%,-50%);
+
+}
+
+.hand {
+
+  position: absolute;
+
+  bottom: 50%;
+
+  left: 50%;
+
+  transform-origin: bottom center;
+
+  border-radius: 10px;
+
+}
+
+.hour {
+
+  width: 7px;
+
+  height: 65px;
+
+  background: white;
+
+}
+
+.minute {
+
+  width: 4px;
+
+  height: 94px;
+
+  background: #69baff;
+
+}
+
+.second {
+
+  width: 2px;
+
+  height: 105px;
+
+  background: #ff596d;
+
+}
+
+.date {
+
+  margin-top: 28px;
+
+  font-size: 17px;
+
+  color: #b8dfff;
+
+  letter-spacing: 2px;
+
+}
+
+.digital {
+
+  margin-top: 12px;
+
+  color: #67baff;
+
+  font-size: 15px;
+
+  letter-spacing: 3px;
+
+}
+
+.version {
+
+  position: absolute;
+
+  bottom: 15px;
+
+  font-size: 10px;
+
+  color: #567b9e;
+
+  letter-spacing: 2px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="brand">NEXUS 3DS</div>
+
+<div class="clock" id="clock">
+
+  <div class="center"></div>
+
+  <div class="hand hour" id="hour"></div>
+
+  <div class="hand minute" id="minute"></div>
+
+  <div class="hand second" id="second"></div>
+
+</div>
+
+<div class="date" id="date"></div>
+
+<div class="digital" id="digital"></div>
+
+<div class="version">ROTARY EDITION • V2.0</div>
+
+<script>
+
+var clock = document.getElementById("clock");
+
+// Add clock numbers
+
+for (var i = 1; i <= 12; i++) {
+
+  var number = document.createElement("div");
+
+  var angle = i * 30 * Math.PI / 180;
+
+  var radius = 105;
+
+  var x = 135 + Math.sin(angle) * radius;
+
+  var y = 135 - Math.cos(angle) * radius;
+
+  number.className = "number";
+
+  number.style.left = x + "px";
+
+  number.style.top = y + "px";
+
+  number.innerHTML = i;
+
+  clock.appendChild(number);
+
+}
+
+function updateClock() {
+
+  var now = new Date();
+
+  var seconds = now.getSeconds();
+
+  var minutes = now.getMinutes();
+
+  var hours = now.getHours();
+
+  var secondAngle = seconds * 6;
+
+  var minuteAngle = minutes * 6 + seconds * 0.1;
+
+  var hourAngle = (hours % 12) * 30 + minutes * 0.5;
+
+  document.getElementById("second").style.transform =
+
+    "translateX(-50%) rotate(" + secondAngle + "deg)";
+
+  document.getElementById("minute").style.transform =
+
+    "translateX(-50%) rotate(" + minuteAngle + "deg)";
+
+  document.getElementById("hour").style.transform =
+
+    "translateX(-50%) rotate(" + hourAngle + "deg)";
+
+  document.getElementById("digital").innerHTML =
+
+    now.toLocaleTimeString();
+
+  document.getElementById("date").innerHTML =
+
+    now.toDateString();
+
+}
+
+updateClock();
+
+setInterval(updateClock, 1000);
+
+</script>
+
+</body>
+
+</html>
